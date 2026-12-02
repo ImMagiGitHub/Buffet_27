@@ -1,12 +1,16 @@
 import requests
-joke = requests.get("https://v2.jokeapi.dev/joke/Any?blacklistFlags=nsfw,religious,political,racist,sexist,explicit&type=single").json()
-#joke2Part = requests.get("https://v2.jokeapi.dev/joke/Any?blacklistFlags=nsfw,religious,political,racist,sexist,explicit&type=twopart").json()
-
-# Jokes with 1 part just have a joke
-# joke["joke"] -> References the String of the joke itself
-
-
-# Jokes with 2 parts have a set up and delivery
-# joke["setup"] -> References the String of the setup of the joke
-# joke["delivery"] -> References the String of the delivery part of the joke
-
+am = int(input("How many jokes do you want to see? "))
+ty = int(input("Would you like to a single parter or a two parter (say 1 or 2) "))
+if ty == 1:
+    for a in range(0,am):
+      joke = requests.get("https://v2.jokeapi.dev/joke/Any?blacklistFlags=nsfw,religious,political,racist,sexist,explicit&type=single").json()
+      print("")
+      print(joke["joke"])
+      print("")
+if ty == 2:
+    for b in range(0,am):
+      joke2Part = requests.get("https://v2.jokeapi.dev/joke/Any?blacklistFlags=nsfw,religious,political,racist,sexist,explicit&type=twopart").json()
+      print("")
+      print(joke2Part["setup"])
+      print(joke2Part["delivery"])
+      print("")
